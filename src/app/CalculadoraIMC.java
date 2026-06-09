@@ -35,7 +35,7 @@ public class CalculadoraIMC extends javax.swing.JFrame {
     private void initComponents() {
 
         jPanel1 = new javax.swing.JPanel();
-        jLabel1 = new javax.swing.JLabel();
+        ImagenLabel = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         pesoText = new javax.swing.JTextField();
         jLabel3 = new javax.swing.JLabel();
@@ -56,7 +56,7 @@ public class CalculadoraIMC extends javax.swing.JFrame {
         jPanel1.setBackground(new java.awt.Color(255, 255, 204));
         jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/app/imagen perfil.png"))); // NOI18N
+        ImagenLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("/app/imagen perfil.png"))); // NOI18N
 
         jLabel2.setText("Peso");
 
@@ -80,7 +80,7 @@ public class CalculadoraIMC extends javax.swing.JFrame {
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addContainerGap()
-                        .addComponent(jLabel1))
+                        .addComponent(ImagenLabel))
                     .addGroup(jPanel1Layout.createSequentialGroup()
                         .addGap(113, 113, 113)
                         .addComponent(imcLabel)))
@@ -109,7 +109,7 @@ public class CalculadoraIMC extends javax.swing.JFrame {
             jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
                 .addContainerGap()
-                .addComponent(jLabel1)
+                .addComponent(ImagenLabel)
                 .addGap(32, 32, 32)
                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel2)
@@ -180,13 +180,16 @@ public class CalculadoraIMC extends javax.swing.JFrame {
             imcLabel.setText(String.format("%.2f", imc));
 
             if (imc < 18.5) {
+                ImagenLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("imagen_flaco.png")));
                 Color colorFondo = new Color(73, 163, 220);
                 Color colorTexto = Color.WHITE;
                 UIManager.put("OptionPane.background", colorFondo);
                 UIManager.put("Panel.background", colorFondo);
                 UIManager.put("OptionPane.messageForeground", colorTexto);
                 JOptionPane.showMessageDialog(rootPane, "DELGADO");
+
             } else if (imc < 24.9) {
+                ImagenLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("imagen_aceptable.png")));
                 Color colorFondo = new Color(41, 201, 180);
                 Color colorTexto = Color.WHITE;
                 UIManager.put("OptionPane.background", colorFondo);
@@ -194,6 +197,7 @@ public class CalculadoraIMC extends javax.swing.JFrame {
                 UIManager.put("OptionPane.messageForeground", colorTexto);
                 JOptionPane.showMessageDialog(rootPane, "ACEPTABLE");
             } else if (imc < 29.9) {
+                ImagenLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("imagen_gordo.png")));
                 Color colorFondo = new Color(163, 220, 27);
                 Color colorTexto = Color.WHITE;
                 UIManager.put("OptionPane.background", colorFondo);
@@ -201,6 +205,7 @@ public class CalculadoraIMC extends javax.swing.JFrame {
                 UIManager.put("OptionPane.messageForeground", colorTexto);
                 JOptionPane.showMessageDialog(rootPane, "SOBREPESO");
             } else if (imc < 34.9) {
+                ImagenLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("imagen_sobrepeso.png")));
                 Color colorFondo = new Color(203, 213, 1);
                 Color colorTexto = Color.WHITE;
                 UIManager.put("OptionPane.background", colorFondo);
@@ -208,6 +213,7 @@ public class CalculadoraIMC extends javax.swing.JFrame {
                 UIManager.put("OptionPane.messageForeground", colorTexto);
                 JOptionPane.showMessageDialog(rootPane, "OBECIDAD GRADO 1");
             } else if (imc < 39.9) {
+                ImagenLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("imagen_sobrepeso2.png")));
                 Color colorFondo = new Color(243, 158, 33);
                 Color colorTexto = Color.WHITE;
                 UIManager.put("OptionPane.background", colorFondo);
@@ -215,6 +221,7 @@ public class CalculadoraIMC extends javax.swing.JFrame {
                 UIManager.put("OptionPane.messageForeground", colorTexto);
                 JOptionPane.showMessageDialog(rootPane, "OBECIDAD GRADO 2");
             } else {
+                ImagenLabel.setIcon(new javax.swing.ImageIcon(getClass().getResource("imagen_sobrepeso3.png")));
                 Color colorFondo = new Color(250, 94, 91);
                 Color colorTexto = Color.WHITE;
                 UIManager.put("OptionPane.background", colorFondo);
@@ -264,6 +271,7 @@ public class CalculadoraIMC extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JLabel ImagenLabel;
     private javax.swing.JMenu MenuAbrir;
     private javax.swing.JMenu MenuSalir;
     private javax.swing.JMenuItem Salir;
@@ -271,7 +279,6 @@ public class CalculadoraIMC extends javax.swing.JFrame {
     private javax.swing.JTextField alturaText;
     private javax.swing.JLabel imcLabel;
     private javax.swing.JButton jButton1;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
