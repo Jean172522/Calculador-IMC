@@ -32,11 +32,16 @@ public class VentanaPrincipal extends javax.swing.JFrame {
         setMaximumSize(null);
         setPreferredSize(new java.awt.Dimension(240, 250));
 
-        jPanel1.setBackground(new java.awt.Color(204, 255, 255));
+        jPanel1.setBackground(new java.awt.Color(204, 204, 255));
+        jPanel1.setBorder(javax.swing.BorderFactory.createCompoundBorder(javax.swing.BorderFactory.createCompoundBorder(), javax.swing.BorderFactory.createCompoundBorder()));
 
+        clickJButton.setBackground(new java.awt.Color(255, 255, 0));
+        clickJButton.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         clickJButton.setText(":: Calculadora IMC ::");
         clickJButton.addActionListener(this::clickJButtonActionPerformed);
 
+        jButton1.setBackground(new java.awt.Color(255, 255, 0));
+        jButton1.setFont(new java.awt.Font("Segoe UI", 1, 12)); // NOI18N
         jButton1.setText(":: Salir ::");
         jButton1.addActionListener(this::jButton1ActionPerformed);
 
