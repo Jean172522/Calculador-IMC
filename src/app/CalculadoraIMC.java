@@ -4,12 +4,16 @@
  */
 package app;
 
+import javax.swing.JOptionPane;
+import javax.swing.UIManager;
+import java.awt.Color;
+
 /**
  *
  * @author achermes
  */
 public class CalculadoraIMC extends javax.swing.JFrame {
-    
+
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(CalculadoraIMC.class.getName());
 
     /**
@@ -17,6 +21,8 @@ public class CalculadoraIMC extends javax.swing.JFrame {
      */
     public CalculadoraIMC() {
         initComponents();
+        setLocationRelativeTo(null);
+        setVisible(true);
     }
 
     /**
@@ -28,6 +34,7 @@ public class CalculadoraIMC extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
+        jPanel1 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
         jLabel2 = new javax.swing.JLabel();
         pesoText = new javax.swing.JTextField();
@@ -37,11 +44,19 @@ public class CalculadoraIMC extends javax.swing.JFrame {
         jLabel5 = new javax.swing.JLabel();
         jButton1 = new javax.swing.JButton();
         imcLabel = new javax.swing.JLabel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        MenuAbrir = new javax.swing.JMenu();
+        VerTabla = new javax.swing.JMenuItem();
+        MenuSalir = new javax.swing.JMenu();
+        Salir = new javax.swing.JMenuItem();
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setDefaultCloseOperation(javax.swing.WindowConstants.DO_NOTHING_ON_CLOSE);
         setBackground(new java.awt.Color(0, 0, 0));
 
-        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/app/weight_fat_body_overweight_unhealthy_obesity_diet_health_belly_icon_133507.png"))); // NOI18N
+        jPanel1.setBackground(new java.awt.Color(255, 255, 204));
+        jPanel1.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(0, 0, 0)));
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/app/imagen perfil.png"))); // NOI18N
 
         jLabel2.setText("Peso");
 
@@ -57,77 +72,171 @@ public class CalculadoraIMC extends javax.swing.JFrame {
         imcLabel.setFont(new java.awt.Font("Liberation Sans", 1, 36)); // NOI18N
         imcLabel.setText("--");
 
+        javax.swing.GroupLayout jPanel1Layout = new javax.swing.GroupLayout(jPanel1);
+        jPanel1.setLayout(jPanel1Layout);
+        jPanel1Layout.setHorizontalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(jPanel1Layout.createSequentialGroup()
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addContainerGap()
+                        .addComponent(jLabel1))
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGap(113, 113, 113)
+                        .addComponent(imcLabel)))
+                .addContainerGap(24, Short.MAX_VALUE))
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addGap(0, 0, Short.MAX_VALUE)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(jPanel1Layout.createSequentialGroup()
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel4)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(alturaText, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE))
+                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                .addComponent(jLabel2)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                                .addComponent(pesoText, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jLabel3)
+                            .addComponent(jLabel5))))
+                .addGap(32, 32, 32))
+        );
+        jPanel1Layout.setVerticalGroup(
+            jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, jPanel1Layout.createSequentialGroup()
+                .addContainerGap()
+                .addComponent(jLabel1)
+                .addGap(32, 32, 32)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(pesoText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel3))
+                .addGap(18, 18, 18)
+                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel4)
+                    .addComponent(alturaText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(jLabel5))
+                .addGap(18, 18, 18)
+                .addComponent(jButton1)
+                .addGap(18, 18, 18)
+                .addComponent(imcLabel)
+                .addContainerGap(46, Short.MAX_VALUE))
+        );
+
+        MenuAbrir.setText("Archivo");
+
+        VerTabla.setText("Ver Tabla");
+        VerTabla.addActionListener(this::VerTablaActionPerformed);
+        MenuAbrir.add(VerTabla);
+
+        jMenuBar1.add(MenuAbrir);
+
+        MenuSalir.setText("Salir");
+
+        Salir.setText("Salir");
+        Salir.addActionListener(this::SalirActionPerformed);
+        MenuSalir.add(Salir);
+
+        jMenuBar1.add(MenuSalir);
+
+        setJMenuBar(jMenuBar1);
+
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
         getContentPane().setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(61, 61, 61)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
-                    .addComponent(jLabel4)
-                    .addComponent(jLabel2))
-                .addGap(18, 18, 18)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                    .addComponent(pesoText, javax.swing.GroupLayout.DEFAULT_SIZE, 107, Short.MAX_VALUE)
-                    .addComponent(alturaText))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addComponent(jLabel5)
-                    .addComponent(jLabel3))
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
-                .addComponent(imcLabel)
-                .addGap(86, 86, 86))
-            .addGroup(layout.createSequentialGroup()
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(96, 96, 96)
-                        .addComponent(jLabel1))
-                    .addGroup(layout.createSequentialGroup()
-                        .addGap(60, 60, 60)
-                        .addComponent(jButton1, javax.swing.GroupLayout.PREFERRED_SIZE, 206, javax.swing.GroupLayout.PREFERRED_SIZE)))
-                .addContainerGap(162, Short.MAX_VALUE))
+                .addContainerGap()
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
-                .addGap(33, 33, 33)
-                .addComponent(jLabel1)
-                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 53, Short.MAX_VALUE)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(pesoText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel2)
-                            .addComponent(jLabel3))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                            .addComponent(jLabel4)
-                            .addComponent(alturaText, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jLabel5))
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED))
-                    .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, layout.createSequentialGroup()
-                        .addComponent(imcLabel)
-                        .addGap(26, 26, 26)))
-                .addComponent(jButton1)
-                .addGap(29, 29, 29))
+                .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 18, Short.MAX_VALUE))
         );
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
-       
-        Double peso = Double.parseDouble(pesoText.getText());
-        Double altura = Double.parseDouble(alturaText.getText());
-        
-        // Convierto altura de cm a m
-        altura = altura / 100;
-        
-        double imc = peso / (altura * altura);
-        
-        imcLabel.setText(String.format("%.2f", imc));
-        
+        if (pesoText.getText().trim().isEmpty() || (alturaText.getText().trim().isEmpty())) {
+            JOptionPane.showMessageDialog(rootPane, "Llenar Campos");
+        } else {
+
+            Double peso = Double.parseDouble(pesoText.getText());
+            Double altura = Double.parseDouble(alturaText.getText());
+
+            // Convierto altura de cm a m
+            altura = altura / 100;
+
+            double imc = peso / (altura * altura);
+
+            imcLabel.setText(String.format("%.2f", imc));
+
+            if (imc < 18.5) {
+                Color colorFondo = new Color(73, 163, 220);
+                Color colorTexto = Color.WHITE;
+                UIManager.put("OptionPane.background", colorFondo);
+                UIManager.put("Panel.background", colorFondo);
+                UIManager.put("OptionPane.messageForeground", colorTexto);
+                JOptionPane.showMessageDialog(rootPane, "DELGADO");
+            } else if (imc < 24.9) {
+                Color colorFondo = new Color(41, 201, 180);
+                Color colorTexto = Color.WHITE;
+                UIManager.put("OptionPane.background", colorFondo);
+                UIManager.put("Panel.background", colorFondo);
+                UIManager.put("OptionPane.messageForeground", colorTexto);
+                JOptionPane.showMessageDialog(rootPane, "ACEPTABLE");
+            } else if (imc < 29.9) {
+                Color colorFondo = new Color(163, 220, 27);
+                Color colorTexto = Color.WHITE;
+                UIManager.put("OptionPane.background", colorFondo);
+                UIManager.put("Panel.background", colorFondo);
+                UIManager.put("OptionPane.messageForeground", colorTexto);
+                JOptionPane.showMessageDialog(rootPane, "SOBREPESO");
+            } else if (imc < 34.9) {
+                Color colorFondo = new Color(203, 213, 1);
+                Color colorTexto = Color.WHITE;
+                UIManager.put("OptionPane.background", colorFondo);
+                UIManager.put("Panel.background", colorFondo);
+                UIManager.put("OptionPane.messageForeground", colorTexto);
+                JOptionPane.showMessageDialog(rootPane, "OBECIDAD GRADO 1");
+            } else if (imc < 39.9) {
+                Color colorFondo = new Color(243, 158, 33);
+                Color colorTexto = Color.WHITE;
+                UIManager.put("OptionPane.background", colorFondo);
+                UIManager.put("Panel.background", colorFondo);
+                UIManager.put("OptionPane.messageForeground", colorTexto);
+                JOptionPane.showMessageDialog(rootPane, "OBECIDAD GRADO 2");
+            } else {
+                Color colorFondo = new Color(250, 94, 91);
+                Color colorTexto = Color.WHITE;
+                UIManager.put("OptionPane.background", colorFondo);
+                UIManager.put("Panel.background", colorFondo);
+                UIManager.put("OptionPane.messageForeground", colorTexto);
+                JOptionPane.showMessageDialog(rootPane, "OBECIDAD GRADO 3");
+            }
+
+        }
+
+
     }//GEN-LAST:event_jButton1ActionPerformed
+
+    private void VerTablaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_VerTablaActionPerformed
+        MostrarTabla Tabla = new MostrarTabla();
+        Tabla.setVisible(true);
+        this.setVisible(false);
+    }//GEN-LAST:event_VerTablaActionPerformed
+
+    private void SalirActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_SalirActionPerformed
+        System.exit(0);
+    }//GEN-LAST:event_SalirActionPerformed
 
     /**
      * @param args the command line arguments
@@ -155,6 +264,10 @@ public class CalculadoraIMC extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JMenu MenuAbrir;
+    private javax.swing.JMenu MenuSalir;
+    private javax.swing.JMenuItem Salir;
+    private javax.swing.JMenuItem VerTabla;
     private javax.swing.JTextField alturaText;
     private javax.swing.JLabel imcLabel;
     private javax.swing.JButton jButton1;
@@ -163,6 +276,8 @@ public class CalculadoraIMC extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
     private javax.swing.JLabel jLabel5;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JPanel jPanel1;
     private javax.swing.JTextField pesoText;
     // End of variables declaration//GEN-END:variables
 }
